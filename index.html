@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <img src="form img-Picsart-AiImageEnhancer.jpg" alt="No image">
+        <div class="regform">
+            <h2>
+                <span id="s">S</span><span id="i">i</span><span id="g">g</span><span id="n">n</span>
+                <span id="u">U</span><span id="p">p</span>
+            </h2>
+            <form id="signupForm">
+                <div class="fn">
+                    <label for="fullname">Full Name</label><br><br>
+                    <input type="text" name="fullname" id="fullname" placeholder="Name...." required><br>
+                </div>
+                <div class="em">
+                    <label for="email">Email</label><br><br>
+                    <input type="text" name="email" id="email" placeholder="email...." required><br>
+                </div>
+                <div class="un">
+                    <label for="username">User Name</label><br><br>
+                    <input type="text" name="username" id="username" placeholder="username...." required><br>
+                </div>
+                <div class="pw">
+                    <label for="password">Password</label><br><br>
+                    <input type="password" name="password" id="password" placeholder="********" required><br>
+                </div>
+                <div class="rpw">
+                    <label for="Repeatpassword">Repeat Password</label><br><br>
+                    <input type="password" name="Repeatpassword" id="Repeatpassword" placeholder="********" required><br>
+                </div>
+                <div class="ff">
+                    <input type="checkbox" name="check" id="check" required> I agree to the <a href="#">Terms of User</a><br>
+                </div>
+                <div class="btn">
+                    <button type="submit" id="btn1">Sign Up</button>
+                    <button type="button" id="btnSignIn" disabled>Sign In →</button>
+                </div>
+            </form>
+        </div>
+    </div>   
+
+    <div id="popup1" class="popup">✅ Your account was created successfully!</div>
+    <div id="popup2" class="popup">Click "Sign In" to log into your account</div>
+
+    <script>
+        const form = document.getElementById("signupForm");
+        const popup1 = document.getElementById("popup1");
+        const popup2 = document.getElementById("popup2");
+        const signInBtn = document.getElementById("btnSignIn");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault(); 
+            popup1.classList.add("show");
+
+            setTimeout(() => {
+                popup1.classList.remove("show");
+                popup2.classList.add("show");
+
+                setTimeout(() => {
+                    popup2.classList.remove("show");
+
+                    signInBtn.disabled = false;
+                }, 1500);
+
+            }, 1500);
+        });
+        signInBtn.addEventListener("click", () => {
+            window.location.href = "login.html";
+        });
+    </script>
+</body>
+</html>
+

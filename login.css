@@ -1,0 +1,94 @@
+body {
+    background-image: url(https://i.pinimg.com/564x/5e/62/e2/5e62e2a403174629b6da9299cbf15b7c.jpg);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+.container {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.inner {
+    height: 350px;
+    width: 400px;
+    text-align: center;
+    background-image: url(https://i.pinimg.com/564x/5e/62/e2/5e62e2a403174629b6da9299cbf15b7c.jpg);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    border: 2px solid white;
+    margin-top: -150px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(255,255,255,0.6);
+}
+
+#btn1 {
+    height: 30px;
+    width: 100px;
+    background: green;
+    border: 2px solid white;
+    border-radius: 50px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+#btn1:disabled {
+    background: gray;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+#btn1:hover {
+    background: darkgreen;
+}
+
+/* Loading animation */
+.loading {
+    background: orange !important;
+    position: relative;
+}
+
+.loading::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 15px;
+    height: 15px;
+    border: 3px solid white;
+    border-top: 3px solid transparent;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Popup animation */
+#popup {
+    position: fixed;
+    top: 10%;
+    left: 80%;
+    transform: translate(-50%, -50%) scale(0.5);
+    background: white;
+    color: black;
+    padding: 15px 30px;
+    border-radius: 10px;
+    font-size: 20px;
+    opacity: 0;
+    transition: all 0.5s ease;
+    pointer-events: none;
+}
+
+#popup.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}

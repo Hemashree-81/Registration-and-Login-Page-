@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <center><h1>Login Successful</h1></center>
+    <div class="container">
+        <div class="inner">
+            <h1>Login</h1>
+            <div class="regform">
+                <div class="hh">
+                    <label for="email">Enter your Username</label><br>
+                    <input type="text" name="email" id="email" placeholder="Username or Email" required><br><br><br>
+                </div>
+                <div class="ll">
+                    <label for="password">Enter your password</label><br>
+                    <input type="password" name="password" id="password" placeholder="Password" required><br><br><br><br>
+                </div>
+                <div class="btn">
+                    <button type="button" id="btn1" disabled>Sign in</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="popup">✅ You’re Logged In!</div>
+    <audio id="loginAudio" src="download1.jfif"></audio>
+    <script>
+        const btn = document.getElementById("btn1");
+        const emailInput = document.getElementById("email");
+        const passwordInput = document.getElementById("password");
+        const popup = document.getElementById("popup");
+        const audio = document.getElementById("loginAudio");
+
+        function checkFields() {
+            btn.disabled = !(emailInput.value.trim() && passwordInput.value.trim());
+        }
+
+        emailInput.addEventListener("input", checkFields);
+        passwordInput.addEventListener("input", checkFields);
+
+        btn.addEventListener("click", function () {
+            let linkOpened = false;
+
+            popup.classList.add("show");
+
+            btn.innerText = "Loading...";
+            btn.classList.add("loading");
+            btn.disabled = true;
+
+            audio.play();
+
+            function openLink() {
+                if (!linkOpened) {
+                    linkOpened = true;
+                    popup.classList.remove("show");
+                    window.open("https://search.brave.com/", "_blank");
+                    btn.innerText = "Sign in";
+                    btn.classList.remove("loading");
+                    checkFields(); 
+                }
+            }
+
+            audio.onended = openLink;
+            setTimeout(openLink, 5000);
+        });
+    </script>
+</body>
+</html>
